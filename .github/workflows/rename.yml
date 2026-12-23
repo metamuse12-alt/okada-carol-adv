@@ -1,0 +1,18 @@
+name: rename
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file to index.html
+        run: |
+          if [ -f okada_carol_adv_v3.html ]; then
+            git mv okada_carol_adv_v3.html index.html
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Rename to index.html"
+            git push
+          fi
